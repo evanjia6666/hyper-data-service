@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hyper Data Service WebSocket Client</title>
+</head>
+<body>
+    <h1>Hyper Data Service WebSocket Client</h1>
+    <div id="status">Connecting...</div>
+    <div id="messages"></div>
+
+    <script>
+        const ws = new WebSocket('ws://127.0.0.1:8080');
+        const statusElement = document.getElementById('status');
+        const messagesElement = document.getElementById('messages');
+
+        ws.onopen = function(event) {
+            statusElement.textContent = 'Connected to WebSocket server';
+            statusElement.style.color = 'green';
+        };
+
+        ws.onmessage = function(event) {
+            const message = JSON.parse(event.data);
+            const messageElement = document.createElement('div');
+            messageElement.textContent = JSON.stringify(message, null, 2);
+            messagesElement.appendChild(messageElement);
+        };
+
+        ws.onclose = function(event) {
+            statusElement.textContent = 'Disconnected from WebSocket server';
+            statusElement.style.color = 'red';
+        };
+
+        ws.onerror = function(error) {
+            statusElement.textContent = 'WebSocket error: ' + error;
+            statusElement.style.color = 'red';
+        };
+    </script>
+</body>
+</html>
